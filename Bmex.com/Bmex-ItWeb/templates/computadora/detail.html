@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Detalle de Computadora/Laptop{% endblock %}
+
+{% block content %}
+<div class="bg-white shadow-md rounded-lg p-6 max-w-2xl mx-auto">
+    <div class="flex justify-between items-center mb-6 border-b pb-4">
+        <h1 class="text-3xl font-bold text-gray-800">{{ computadora.nombre }}</h1>
+        <a href="{% url 'computadora_update' pk=computadora.pk %}" class="btn-primary">Editar</a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="mb-4">
+            <h2 class="text-xl font-semibold text-gray-700">Información del Dispositivo</h2>
+            <p class="text-gray-600 mt-2"><strong>Service Tag:</strong> {{ computadora.dispositivo.service_tag|default:"N/A" }}</p>
+            <p class="text-gray-600"><strong>Número de Serie:</strong> {{ computadora.dispositivo.numero_serie|default:"N/A" }}</p>
+            <p class="text-gray-600"><strong>Marca:</strong> {{ computadora.dispositivo.marca }}</p>
+            <p class="text-gray-600"><strong>Modelo:</strong> {{ computadora.dispositivo.modelo }}</p>
+            <p class="text-gray-600"><strong>Estado:</strong> {{ computadora.dispositivo.estado }}</p>
+        </div>
+        <div class="mb-4">
+            <h2 class="text-xl font-semibold text-gray-700">Especificaciones Técnicas</h2>
+            <p class="text-gray-600 mt-2"><strong>Nombre del Equipo:</strong> {{ computadora.nombre }}</p>
+            <p class="text-gray-600"><strong>Tipo:</strong> {{ computadora.tipo }}</p>
+            <p class="text-gray-600"><strong>CPU:</strong> {{ computadora.CPU }}</p>
+            <p class="text-gray-600"><strong>GPU:</strong> {{ computadora.GPU|default:"N/A" }}</p>
+            <p class="text-gray-600"><strong>RAM:</strong> {{ computadora.RAM }}</p>
+            <p class="text-gray-600"><strong>ROM:</strong> {{ computadora.ROM|default:"N/A" }}</p>
+        </div>
+    </div>
+    
+    <div class="mt-6 flex justify-end">
+        <a href="{% url 'computadora_list' %}" class="btn-secondary">Volver a la lista</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+# Bmex-ItWeb/docker-compose.yml
+version: '3.8'
+
+services:
+  # Servicio de la aplicación Django
+  web:
+    build: .
+    command: gunicorn ITINV.wsgi:application --bind 0.0.0.0:8000
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    depends_on:
+      - db
+  
+  # Servicio de la base de datos PostgreSQL
+  db:
+    image: postgres:15-alpine
+    volumes:
+      - postgres_data:/var/lib/postgresql/data/
+    environment:
+      - POSTGRES_DB=proyecto
+      - POSTGRES_USER=uriel
+      - POSTGRES_PASSWORD=URIEL$4572
+
+volumes:
+  postgres_data:

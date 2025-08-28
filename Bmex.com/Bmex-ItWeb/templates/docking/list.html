@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}Lista de Docking Stations{% endblock %}
+
+{% block content %}
+<div class="bg-white shadow-md rounded-lg p-6">
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-3xl font-bold text-gray-800">Docking Stations</h1>
+        <a href="{% url 'docking_create' %}" class="btn-primary">
+            Agregar Nueva Docking
+        </a>
+    </div>
+
+    {% if object_list %}
+    <div class="overflow-x-auto">
+        <table class="min-w-full bg-white">
+            <thead>
+                <tr class="w-full bg-gray-200 text-gray-600 uppercase text-sm leading-normal">
+                    <th class="py-3 px-6 text-left">Service Tag</th>
+                    <th class="py-3 px-6 text-left">Marca</th>
+                    <th class="py-3 px-6 text-left">Modelo</th>
+                    <th class="py-3 px-6 text-left">Modelos Compatibles</th>
+                    <th class="py-3 px-6 text-center">Acciones</th>
+                </tr>
+            </thead>
+            <tbody class="text-gray-600 text-sm font-light">
+                {% for docking in object_list %}
+                <tr class="border-b border-gray-200 hover:bg-gray-100">
+                    <td class="py-3 px-6 text-left whitespace-nowrap">{{ docking.dispositivo.service_tag|default:"N/A" }}</td>
+                    <td class="py-3 px-6 text-left">{{ docking.dispositivo.marca|default:"N/A" }}</td>
+                    <td class="py-3 px-6 text-left">{{ docking.dispositivo.modelo|default:"N/A" }}</td>
+                    <td class="py-3 px-6 text-left">{{ docking.modelos_compatibles|default:"N/A" }}</td>
+                    <td class="py-3 px-6 text-center">
+                        <div class="flex justify-center items-center space-x-2">
+                            <a href="{% url 'docking_detail' docking.pk %}" class="text-blue-500 hover:text-blue-700 font-medium">
+                                Ver
+                            </a>
+                            <span class="text-gray-300">|</span>
+                            <a href="{% url 'docking_update' docking.pk %}" class="text-yellow-500 hover:text-yellow-700 font-medium">
+                                Editar
+                            </a>
+                            <span class="text-gray-300">|</span>
+                            <a href="{% url 'docking_delete' docking.pk %}" class="text-red-500 hover:text-red-700 font-medium">
+                                Eliminar
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="text-gray-600">No hay docking stations registradas.</p>
+    {% endif %}
+</div>
+{% endblock %}

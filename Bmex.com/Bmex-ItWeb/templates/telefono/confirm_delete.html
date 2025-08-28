@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Confirmar Eliminación de Teléfono
+{% endblock %}
+
+{% block content %}
+  <div class="container mx-auto px-4 py-8">
+    <div class="bg-white shadow-lg rounded-lg p-8 max-w-2xl mx-auto text-center">
+      <h1 class="text-3xl font-bold text-red-600 mb-6">
+        Confirmar Eliminación
+      </h1>
+      <p class="text-gray-700 mb-6 text-lg">
+        ¿Estás seguro de que deseas eliminar el teléfono?
+      </p>
+      <div class="bg-gray-100 p-4 rounded-lg mb-6">
+          <p class="font-bold text-xl">{{ object.dispositivo.marca }} {{ object.dispositivo.modelo }}</p>
+          <p class="text-gray-600">IMEI: {{ object.IMEI }}</p>
+      </div>
+      <p class="text-sm text-gray-500 mb-8">
+        Esta acción no se puede deshacer.
+      </p>
+      <form method="post">
+        {% csrf_token %}
+        <div class="flex justify-center space-x-4">
+          <a href="{% url 'telefono_list' %}" class="btn-secondary">
+            Cancelar
+          </a>
+          <button type="submit" class="bg-red-600 hover:bg-red-800 text-white font-bold py-2 px-4 rounded transition-colors duration-300">
+            Sí, eliminar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}

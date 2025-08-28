@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block title %}Detalle de Dispositivo: {{ dispositivo.service_tag|default:dispositivo.numero_serie }}{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto bg-white shadow overflow-hidden sm:rounded-lg">
+    <div class="px-4 py-5 sm:px-6 flex justify-between items-center">
+        <div>
+            <h3 class="text-lg leading-6 font-medium text-gray-900">
+                Detalles del Dispositivo
+            </h3>
+            <p class="mt-1 max-w-2xl text-sm text-gray-500">
+                Información completa del equipo.
+            </p>
+        </div>
+        <div>
+            <a href="{% url 'dispositivo_update' dispositivo.pk %}" class="btn-secondary mr-2">Editar</a>
+            <a href="{% url 'dispositivo_delete' dispositivo.pk %}" class="btn-primary bg-red-600 hover:bg-red-700">Eliminar</a>
+        </div>
+    </div>
+    <div class="border-t border-gray-200 px-4 py-5 sm:p-0">
+        <dl class="sm:divide-y sm:divide-gray-200">
+            <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+                <dt class="text-sm font-medium text-gray-500">
+                    Service Tag / Nº de Serie
+                </dt>
+                <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
+                    {{ dispositivo.service_tag|default:dispositivo.numero_serie }}
+                </dd>
+            </div>
+            <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+                <dt class="text-sm font-medium text-gray-500">
+                    Tipo de Dispositivo
+                </dt>
+                <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
+                    {{ dispositivo.get_tipo_dispositivo_display }}
+                </dd>
+            </div>
+            <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+                <dt class="text-sm font-medium text-gray-500">
+                    Marca y Modelo
+                </dt>
+                <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
+                    {{ dispositivo.marca }} - {{ dispositivo.modelo }}
+                </dd>
+            </div>
+            <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+                <dt class="text-sm font-medium text-gray-500">
+                    Fecha de Compra
+                </dt>
+                <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
+                    {{ dispositivo.fecha_compra|date:"d M, Y" }}
+                </dd>
+            </div>
+            <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+                <dt class="text-sm font-medium text-gray-500">
+                    Garantía
+                </dt>
+                <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
+                    Del {{ dispositivo.fecha_inicio_garantia|date:"d M, Y" }} al {{ dispositivo.fecha_fin_garantia|date:"d M, Y" }}
+                </dd>
+            </div>
+            <div class="py-4 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+                <dt class="text-sm font-medium text-gray-500">
+                    Estado
+                </dt>
+                <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
+                    {{ dispositivo.get_estado_display }}
+                </dd>
+            </div>
+        </dl>
+    </div>
+    <div class="px-4 py-4 sm:px-6">
+        <a href="{% url 'dispositivo_list' %}" class="text-blue-600 hover:text-blue-900 font-medium">Volver a la lista</a>
+    </div>
+</div>
+{% endblock %}

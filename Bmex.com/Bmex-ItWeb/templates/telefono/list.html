@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Lista de Teléfonos
+{% endblock %}
+
+{% block content %}
+  <div class="container mx-auto px-4 py-8">
+    <div class="flex justify-between items-center mb-6">
+      <h1 class="text-3xl font-bold text-gray-800">
+        Lista de Teléfonos
+      </h1>
+      <a href="{% url 'telefono_create' %}" class="btn-primary">
+        Agregar Teléfono
+      </a>
+    </div>
+
+    <div class="bg-white shadow-lg rounded-lg overflow-hidden">
+      <table class="min-w-full leading-normal">
+        <thead class="bg-gray-200 text-gray-600 uppercase text-sm">
+          <tr>
+            <th class="py-3 px-6 text-left">
+              Dispositivo (Marca y Modelo)
+            </th>
+            <th class="py-3 px-6 text-left">
+              IMEI
+            </th>
+            <th class="py-3 px-6 text-left">
+              Número Telefónico
+            </th>
+            <th class="py-3 px-6 text-center">
+              Acciones
+            </th>
+          </tr>
+        </thead>
+        <tbody class="text-gray-700">
+          {% for telefono in object_list %}
+            <tr class="border-b border-gray-200 hover:bg-gray-100">
+              <td class="py-4 px-6">
+                {{ telefono.dispositivo.marca }} {{ telefono.dispositivo.modelo }}
+              </td>
+              <td class="py-4 px-6">
+                {{ telefono.IMEI }}
+              </td>
+              <td class="py-4 px-6">
+                {{ telefono.numero_telefonico|default:"No asignado" }}
+              </td>
+              <td class="py-4 px-6 text-center">
+                <a href="{% url 'telefono_detail' telefono.pk %}" class="text-blue-600 hover:text-blue-900 mr-4 font-semibold">
+                  Ver
+                </a>
+                <a href="{% url 'telefono_update' telefono.pk %}" class="text-green-600 hover:text-green-900 mr-4 font-semibold">
+                  Editar
+                </a>
+                <a href="{% url 'telefono_delete' telefono.pk %}" class="text-red-600 hover:text-red-900 font-semibold">
+                  Eliminar
+                </a>
+              </td>
+            </tr>
+          {% empty %}
+            <tr>
+              <td colspan="4" class="py-4 px-6 text-center text-gray-500">
+                No hay teléfonos registrados.
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Confirmar Eliminación{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-8">
+    <div class="max-w-lg mx-auto bg-white shadow-lg rounded-lg overflow-hidden">
+        <div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-6">
+            <h1 class="text-2xl font-bold">Confirmar Eliminación</h1>
+        </div>
+        <div class="p-6">
+            <p class="text-lg text-gray-700 mb-6">
+                ¿Estás seguro de que deseas eliminar la asignación del dispositivo 
+                <strong class="font-semibold">{{ object.dispositivo }}</strong> al usuario 
+                <strong class="font-semibold">{{ object.usuario }}</strong>?
+            </p>
+            <p class="text-gray-600">Esta acción no se puede deshacer.</p>
+            <form method="post" class="mt-8 flex justify-end space-x-4">
+                {% csrf_token %}
+                <a href="{% url 'asignacion_detail' object.pk %}" class="btn-secondary">Cancelar</a>
+                <button type="submit" class="bg-red-600 text-white hover:bg-red-700 font-bold py-2 px-4 rounded">
+                    Sí, Eliminar
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

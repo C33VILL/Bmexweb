@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    {% if form.instance.pk %}
+        Editar Dispositivo
+    {% else %}
+        Añadir Dispositivo
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="max-w-xl mx-auto bg-white shadow-md rounded-lg p-8">
+    <h1 class="text-2xl font-bold text-gray-900 mb-6">
+        {% if form.instance.pk %}
+            Editar Dispositivo
+        {% else %}
+            Añadir Nuevo Dispositivo
+        {% endif %}
+    </h1>
+    
+    <form method="post" class="space-y-6">
+        {% csrf_token %}
+        
+        <div>
+            {% for field in form %}
+            <div class="mb-4">
+                <label for="{{ field.id_for_label }}" class="block text-sm font-medium text-gray-700">
+                    {{ field.label }}
+                </label>
+                {{ field }}
+                {% if field.help_text %}
+                    <p class="mt-2 text-sm text-gray-500">{{ field.help_text }}</p>
+                {% endif %}
+                {% for error in field.errors %}
+                    <p class="mt-2 text-sm text-red-600">{{ error }}</p>
+                {% endfor %}
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="flex items-center justify-between">
+            <button type="submit" class="btn-primary">Guardar</button>
+            <a href="{% url 'dispositivo_list' %}" class="text-gray-600 hover:text-gray-900">Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

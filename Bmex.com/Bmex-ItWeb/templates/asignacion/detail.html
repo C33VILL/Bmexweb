@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Detalle de Asignación{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-8">
+    <div class="max-w-2xl mx-auto bg-white shadow-lg rounded-lg overflow-hidden">
+        <div class="bg-gray-200 px-6 py-4">
+            <h1 class="text-2xl font-bold text-gray-800">Detalle de Asignación</h1>
+        </div>
+        <div class="p-6">
+            <div class="mb-4">
+                <strong class="text-gray-600">Dispositivo:</strong>
+                <p class="text-gray-800">{{ object.dispositivo }}</p>
+            </div>
+            <div class="mb-4">
+                <strong class="text-gray-600">Usuario:</strong>
+                <p class="text-gray-800">{{ object.usuario }}</p>
+            </div>
+            <div class="mb-4">
+                <strong class="text-gray-600">Fecha de Asignación:</strong>
+                <p class="text-gray-800">{{ object.fecha_asignacion|date:"d/m/Y" }}</p>
+            </div>
+            <div class="mb-4">
+                <strong class="text-gray-600">Fecha de Devolución:</strong>
+                <p class="text-gray-800">
+                    {% if object.fecha_devolucion %}
+                        {{ object.fecha_devolucion|date:"d/m/Y" }}
+                    {% else %}
+                        <span class="text-gray-500">Aún no se ha devuelto</span>
+                    {% endif %}
+                </p>
+            </div>
+            <div class="mb-4">
+                <strong class="text-gray-600">Ubicación:</strong>
+                <p class="text-gray-800">{{ object.ubicacion }}</p>
+            </div>
+            <div class="mt-8 flex justify-end space-x-4">
+                <a href="{% url 'asignacion_list' %}" class="btn-secondary">Volver a la Lista</a>
+                <a href="{% url 'asignacion_update' object.pk %}" class="btn-primary">Editar</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

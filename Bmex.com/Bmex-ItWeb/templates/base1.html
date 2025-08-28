@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Gestión de Inventario IT{% endblock %}</title>
+
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary-color: #00bcd4; /* Aqua */
+            --primary-light: #26c6da;
+            --primary-dark: #00838f;
+            --secondary-color: #80cbc4; /* Combinación con aqua */
+            --text-color: #1a202c; /* Gris oscuro para el texto */
+            --background-color: #e0f7fa; /* Fondo claro */
+            --card-bg: #ffffff;
+            --link-hover: #0097a7;
+        }
+
+        body {
+            background-color: var(--background-color);
+            color: var(--text-color);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background-color: #4db6ac;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <header class="bg-white shadow-md">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="{% url 'dashboard' %}" class="text-2xl font-bold text-gray-800 hover:text-primary-color">
+                Gestión IT
+            </a>
+            <nav x-data="{ open: false }" class="relative">
+                <button @click="open = !open" class="md:hidden text-gray-500 hover:text-gray-700 focus:outline-none">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+                <ul class="md:flex md:space-x-8 absolute md:static top-full right-0 bg-white md:bg-transparent shadow-md md:shadow-none mt-2 md:mt-0 p-4 md:p-0 rounded-md"
+                    :class="{'block': open, 'hidden': !open}">
+                    <li><a href="{% url 'dashboard' %}" class="block px-4 py-2 text-gray-600 hover:bg-gray-100 md:hover:bg-transparent md:hover:text-primary-color">Dashboard</a></li>
+                    <li x-data="{ submenuOpen: false }" class="relative">
+                        <button @click="submenuOpen = !submenuOpen" class="w-full text-left flex justify-between items-center px-4 py-2 text-gray-600 hover:bg-gray-100 md:hover:bg-transparent md:hover:text-primary-color">
+                            Inventario
+                            <svg class="h-4 w-4 transform transition-transform" :class="{'rotate-180': submenuOpen}" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <ul x-show="submenuOpen" @click.away="submenuOpen = false" class="absolute md:absolute top-full left-0 md:left-auto bg-white shadow-lg rounded-md mt-2 w-48 z-10">
+                            <li><a href="{% url 'area_list' %}" class="block px-4 py-2 text-gray-600 hover:bg-gray-100">Áreas</a></li>
+                            <li><a href="{% url 'departamento_list' %}" class="block px-4 py-2 text-gray-600 hover:bg-gray-100">Departamentos</a></li>
+                            <li><a href="{% url 'usuario_list' %}" class="block px-4 py-2 text-gray-600 hover:bg-gray-100">Usuarios</a></li>
+                            <li><a href="{% url 'dispositivo_list' %}" class="block px-4 py-2 text-gray-600 hover:bg-gray-100">Dispositivos</a></li>
+                            <li><a href="{% url 'computadora_list' %}" class="block px-4 py-2 text-gray-600 hover:bg-gray-100">Computadoras/Laptops</a></li>
+                            <li><a href="{% url 'docking_list' %}" class="block px-4 py-2 text-gray-600 hover:bg-gray-100">Docking Stations</a></li>
+                            <li><a href="{% url 'monitor_list' %}" class="block px-4 py-2 text-gray-600 hover:bg-gray-100">Monitores</a></li>
+                            <li><a href="{% url 'telefono_list' %}" class="block px-4 py-2 text-gray-600 hover:bg-gray-100">Teléfonos</a></li>
+                            <li><a href="{% url 'periferico_list' %}" class="block px-4 py-2 text-gray-600 hover:bg-gray-100">Periféricos</a></li>
+                            <li><a href="{% url 'asignacion_list' %}" class="block px-4 py-2 text-gray-600 hover:bg-gray-100">Asignaciones</a></li>
+                        </ul>
+                    </li>
+                    <li x-data="{ submenuOpen: false }" class="relative">
+                        <button @click="submenuOpen = !submenuOpen" class="w-full text-left flex justify-between items-center px-4 py-2 text-gray-600 hover:bg-gray-100 md:hover:bg-transparent md:hover:text-primary-color">
+                            Reportes
+                            <svg class="h-4 w-4 transform transition-transform" :class="{'rotate-180': submenuOpen}" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <ul x-show="submenuOpen" @click.away="submenuOpen = false" class="absolute md:absolute top-full left-0 md:left-auto bg-white shadow-lg rounded-md mt-2 w-48 z-10">
+                            <li><a href="{% url 'reporte_dispositivos_por_departamento' %}" class="block px-4 py-2 text-gray-600 hover:bg-gray-100">Dispositivos por Depto.</a></li>
+                            <li><a href="{% url 'exportar_reporte_excel' %}" class="block px-4 py-2 text-gray-600 hover:bg-gray-100">Exportar a Excel</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-grow container mx-auto px-4 py-8">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="bg-gray-800 text-white py-4">
+        <div class="container mx-auto px-4 text-center">
+            <p>&copy; 2025 Gestión de Inventario IT. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

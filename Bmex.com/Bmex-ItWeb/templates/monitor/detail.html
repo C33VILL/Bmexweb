@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Detalle de Monitor{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-8">
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-3xl font-bold text-gray-800">Detalle de Monitor</h1>
+        <div class="space-x-2">
+            <a href="{% url 'monitor_update' object.pk %}" class="btn-primary">
+                Editar
+            </a>
+            <a href="{% url 'monitor_delete' object.pk %}" class="btn-secondary">
+                Eliminar
+            </a>
+        </div>
+    </div>
+
+    <div class="bg-white shadow-md rounded-lg p-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+                <p class="text-sm font-semibold text-gray-500 uppercase tracking-wide">Service Tag / N. Serie</p>
+                <p class="mt-1 text-lg font-medium text-gray-900">{{ monitor.dispositivo.service_tag|default:"N/A" }}</p>
+            </div>
+            <div>
+                <p class="text-sm font-semibold text-gray-500 uppercase tracking-wide">Marca</p>
+                <p class="mt-1 text-lg font-medium text-gray-900">{{ monitor.dispositivo.marca|default:"N/A" }}</p>
+            </div>
+            <div>
+                <p class="text-sm font-semibold text-gray-500 uppercase tracking-wide">Modelo</p>
+                <p class="mt-1 text-lg font-medium text-gray-900">{{ monitor.dispositivo.modelo|default:"N/A" }}</p>
+            </div>
+            <div>
+                <p class="text-sm font-semibold text-gray-500 uppercase tracking-wide">Tamaño de Pantalla</p>
+                <p class="mt-1 text-lg font-medium text-gray-900">{{ monitor.tamaño_pantalla|default:"N/A" }}"</p>
+            </div>
+            <div>
+                <p class="text-sm font-semibold text-gray-500 uppercase tracking-wide">Resolución</p>
+                <p class="mt-1 text-lg font-medium text-gray-900">{{ monitor.resolucion|default:"N/A" }}</p>
+            </div>
+            <div>
+                <p class="text-sm font-semibold text-gray-500 uppercase tracking-wide">Estado</p>
+                <p class="mt-1 text-lg font-medium text-gray-900">
+                    <span class="relative inline-block px-3 py-1 font-semibold leading-tight">
+                        <span aria-hidden="true" class="absolute inset-0 opacity-50 rounded-full"
+                            {% if monitor.dispositivo.estado == 'En Uso' %}
+                            style="background-color: #4CAF50;"
+                            {% elif monitor.dispositivo.estado == 'En Almacén' %}
+                            style="background-color: #FFC107;"
+                            {% else %}
+                            style="background-color: #F44336;"
+                            {% endif %}
+                        ></span>
+                        <span class="relative text-white">{{ monitor.dispositivo.estado }}</span>
+                    </span>
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="mt-6">
+        <a href="{% url 'monitor_list' %}" class="text-primary-color hover:underline">← Volver a la lista de monitores</a>
+    </div>
+</div>
+{% endblock %}

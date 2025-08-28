@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}{% if object %}Editar{% else %}Agregar{% endif %} Monitor{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-8">
+    <div class="bg-white shadow-md rounded-lg p-6 max-w-lg mx-auto">
+        <h1 class="text-3xl font-bold text-gray-800 mb-6">
+            {% if object %}Editar Monitor{% else %}Agregar Nuevo Monitor{% endif %}
+        </h1>
+        <form method="post">
+            {% csrf_token %}
+            <div class="grid grid-cols-1 gap-4">
+                {{ form.as_p }}
+            </div>
+            <div class="mt-6 flex justify-end space-x-4">
+                <a href="{% url 'monitor_list' %}" class="btn-secondary">Cancelar</a>
+                <button type="submit" class="btn-primary">
+                    {% if object %}Guardar Cambios{% else %}Guardar{% endif %}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

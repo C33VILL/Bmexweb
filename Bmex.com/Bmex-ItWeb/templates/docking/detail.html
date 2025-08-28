@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}Detalle de Docking Station{% endblock %}
+
+{% block content %}
+<div class="bg-white shadow-md rounded-lg p-6 max-w-2xl mx-auto">
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-3xl font-bold text-gray-800">Detalle de Docking Station</h1>
+        <div class="flex space-x-2">
+            <a href="{% url 'docking_update' object.pk %}" class="bg-yellow-500 text-white px-4 py-2 rounded-lg hover:bg-yellow-600 transition-colors duration-300">
+                Editar
+            </a>
+            <a href="{% url 'docking_delete' object.pk %}" class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition-colors duration-300">
+                Eliminar
+            </a>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="mb-4">
+            <p class="text-gray-500">Service Tag:</p>
+            <p class="text-lg font-medium text-gray-900">{{ object.dispositivo.service_tag|default:"N/A" }}</p>
+        </div>
+        <div class="mb-4">
+            <p class="text-gray-500">Número de Serie:</p>
+            <p class="text-lg font-medium text-gray-900">{{ object.dispositivo.numero_serie|default:"N/A" }}</p>
+        </div>
+        <div class="mb-4">
+            <p class="text-gray-500">Marca:</p>
+            <p class="text-lg font-medium text-gray-900">{{ object.dispositivo.marca|default:"N/A" }}</p>
+        </div>
+        <div class="mb-4">
+            <p class="text-gray-500">Modelo:</p>
+            <p class="text-lg font-medium text-gray-900">{{ object.dispositivo.modelo|default:"N/A" }}</p>
+        </div>
+        <div class="mb-4">
+            <p class="text-gray-500">Modelos Compatibles:</p>
+            <p class="text-lg font-medium text-gray-900">{{ object.modelos_compatibles|default:"N/A" }}</p>
+        </div>
+        <div class="mb-4">
+            <p class="text-gray-500">Potencia de Salida:</p>
+            <p class="text-lg font-medium text-gray-900">{{ object.potencia_salida|default:"N/A" }}</p>
+        </div>
+        <div class="mb-4">
+            <p class="text-gray-500">Estado:</p>
+            <p class="text-lg font-medium text-gray-900">{{ object.dispositivo.estado|default:"N/A" }}</p>
+        </div>
+    </div>
+
+    <div class="mt-8">
+        <a href="{% url 'docking_list' %}" class="inline-flex items-center text-blue-500 hover:underline">
+            <svg class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+            Volver a la lista
+        </a>
+    </div>
+</div>
+{% endblock %}

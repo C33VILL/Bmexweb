@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}Lista de Departamentos{% endblock %}
+{% block content %}
+<h1 class="text-3xl font-bold mb-6">Departamentos</h1>
+<a href="{% url 'departamento_create' %}" class="btn-primary mb-4 inline-block">Crear Nuevo Departamento</a>
+<div class="bg-white shadow overflow-hidden sm:rounded-lg">
+    <table class="min-w-full divide-y divide-gray-200">
+        <thead class="bg-gray-50">
+            <tr>
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    Nombre del Departamento
+                </th>
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    Área
+                </th>
+                <th scope="col" class="relative px-6 py-3">
+                    <span class="sr-only">Acciones</span>
+                </th>
+            </tr>
+        </thead>
+        <tbody class="bg-white divide-y divide-gray-200">
+            {% for departamento in object_list %}
+            <tr>
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                    <a href="{% url 'departamento_detail' departamento.pk %}" class="text-primary-color hover:text-primary-dark">
+                        {{ departamento.nombre_departamento }}
+                    </a>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                    {{ departamento.area.nombre_area }}
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                    <a href="{% url 'departamento_update' departamento.pk %}" class="text-indigo-600 hover:text-indigo-900 mr-4">Editar</a>
+                    <a href="{% url 'departamento_delete' departamento.pk %}" class="text-red-600 hover:text-red-900">Eliminar</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3" class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 text-center">
+                    No hay departamentos registrados.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
